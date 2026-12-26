@@ -1,6 +1,6 @@
 # Proof of Conjecture 4.3 of Guo and Zudilin
 
-Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026.
+Note: [PDF](paper/Fong-Guo-Zudilin-4-3.pdf), [LaTeX source](paper/Fong-Guo-Zudilin-4-3.tex). Lean 4 proof by Matthew Fong (Tonbridge School, Tonbridge, UK), December 2026. No human referee has checked the result.
 
 **Source.** V. J. W. Guo and W. Zudilin, *Dwork-type supercongruences through a creative q-microscope*, J. Combin. Theory Ser. A 178 (2021), [arXiv:2001.02311](https://arxiv.org/abs/2001.02311), Conjecture 4.3 (p. 28).
 

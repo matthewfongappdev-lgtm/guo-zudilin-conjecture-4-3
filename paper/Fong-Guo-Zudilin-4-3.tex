@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,enumitem}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\hypersetup{pdftitle={Proof of Conjecture 4.3 of Guo and Zudilin},pdfauthor={Yik Chun (Matthew) Fong}}
+
+\title[Conjecture 4.3 of Guo and Zudilin]{A proof of Conjecture 4.3 of Guo and Zudilin,\\ a Dwork-type $q$-congruence related to Swisher's (H.3)}
+\author{Yik Chun (Matthew) Fong}
+\address{Tonbridge School, Tonbridge, United Kingdom}
+\date{26 December 2026}
+\subjclass[2020]{11A07, 11B65, 33D15}
+\keywords{$q$-congruence, Dwork-type congruence, cyclotomic polynomial, creative microscoping, formal proof}
+
+\begin{document}
+\begin{abstract}
+Guo and Zudilin conjectured a Dwork-type $q$-congruence, modulo $\prod_{j=1}^r\Phi_{n^j}(q)^2$, which is a partial $q$-analogue of Swisher's
+supercongruence (H.3). Guo later proved it modulo the smaller polynomial $\Phi_{n^r}(q)\prod_{j=1}^r\Phi_{n^j}(q)$. We prove the conjecture in full, for every
+$n>1$ with $n\equiv1\pmod4$, every $r\ge1$ and both truncations. The proof combines the $q$-Dixon evaluation with a local comparison of blocks of
+length $m$ at primitive $m$-th roots of unity. It has been checked in the Lean proof assistant.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+
+Write $(x;y)_k=\prod_{i=0}^{k-1}(1-xy^i)$, let $\Phi_m(q)$ be the $m$-th cyclotomic polynomial, and for a positive odd integer $N$ put $h_N=(N-1)/2$,
+\[
+P_N(q)=q^{-h_N}\,\frac{1-q^{2N}}{1-q^2}\,\frac{(q^3;q^4)_{h_N}}{(q^5;q^4)_{h_N}},\qquad
+S_{N,d}(q)=\sum_{k=0}^{(N-1)/d}q^k\,\frac{1+q^{4k+1}}{1+q}\,\frac{(q^2;q^4)_k^3}{(q^4;q^4)_k^3}\quad(d=1,2).
+\]
+A congruence $A\equiv B\pmod{M(q)}$ between rational functions means that the reduced numerator of $A-B$ is divisible by $M(q)$ and its reduced denominator is
+coprime to $M(q)$.
+
+\begin{theorem}\label{thm:main}
+Let $n>1$ be an integer with $n\equiv1\pmod4$, let $r\ge1$ and $d\in\{1,2\}$. Then
+\[
+S_{n^r,d}(q)\equiv\frac{P_{n^r}(q)}{P_{n^{r-1}}(q^n)}\,S_{n^{r-1},d}(q^n)\pmod{\prod_{j=1}^r\Phi_{n^j}(q)^2}.
+\]
+\end{theorem}
+
+After cancelling $1-q^{2n^r}$ and collecting monomials, the prefactor equals
+\[
+[n]_{q^2}\,\frac{(q^3;q^4)_{(n^r-1)/2}\,(q^{5n};q^{4n})_{(n^{r-1}-1)/2}}{(q^5;q^4)_{(n^r-1)/2}\,(q^{3n};q^{4n})_{(n^{r-1}-1)/2}}\,q^{(1-n)/2},
+\]
+so \cref{thm:main} is exactly Conjecture~4.3 of Guo and Zudilin \cite[p.~28]{GZ}.
+
+\subsection*{Prior work} For $r=1$ and $d=2$ the statement is \cite[Theorem~1.1]{GZ19}, and the case $d=1$ at $r=1$ follows easily (the extra terms vanish
+to order three at primitive $n$-th roots of unity). Guo \cite[Theorem~1.3]{Guo23} proved the congruence for all $r$ modulo $\Phi_{n^r}(q)\prod_{j=1}^r\Phi_{n^j}(q)$,
+which has the square only at the top level $j=r$, and he notes that the squared version would follow from his Conjectures~6.2 and~6.3. So the new part
+of \cref{thm:main} is the square at the levels $1\le j<r$. Letting $q\to1$ recovers only a weak form of Swisher's (H.3) \cite{Sw}, so (H.3) itself is not settled here.
+
+\section{Proof}
+
+\subsection*{An exact evaluation} Put
+\[
+F_k(q,a)=q^k\,\frac{1+q^{4k+1}}{1+q}\prod_{\epsilon=-1}^{1}\frac{(a^\epsilon q^2;q^4)_k}{(a^\epsilon q^4;q^4)_k},
+\]
+so that $S_{N,d}(q)=\sum_{k\le(N-1)/d}F_k(q,1)$.
+
+\begin{lemma}\label{lem:dixon}
+For every positive odd $N$, $\sum_{k=0}^{h_N}F_k(q,q^{2N})=P_N(q)$.
+\end{lemma}
+
+\begin{proof}
+This is the $q$-Dixon summation in the form \cite[(2.3)]{GZ19}, with $b=q^{-2N}$ and $c=q^{2N}$. The upper parameter $q^{2-2N}=q^{-4h_N}$ terminates the series
+at $k=h_N$. For $0<q<1$, writing $D(u)=(q^u;q^4)_\infty$, the product side is
+\[
+\frac{D(3-2N)}{D(1)}\frac{D(6)}{D(4+2N)}\frac{D(2)}{D(4-2N)}\frac{D(3+2N)}{D(5)},
+\]
+and cancelling common tails gives $\dfrac{(q^{3-2N};q^4)_{h_N}(q^6;q^4)_{h_N}}{(q^{4-2N};q^4)_{h_N}(q^5;q^4)_{h_N}}$. Reversing the two products with negative starting
+exponent, using $1-q^{-u}=-q^{-u}(1-q^u)$, and telescoping the ratio with starts $6$ and $2$ gives $P_N(q)$. The identity holds for $0<q<1$ and hence in $\Q(q)$.
+\end{proof}
+
+\subsection*{Local setting} Fix $m>1$ with $m\equiv1\pmod4$, a primitive $m$-th root of unity $z$, and write $Q=q^m$, $h=h_m$. In \cref{lem:prod,lem:block,lem:mult},
+$f\equiv g$ means that $f$ and $g$ are regular at $q=z$ (after removing removable singularities) and $f-g$ vanishes there to order at least two. A
+\emph{unit} is a function regular and nonzero at $z$.
+
+\begin{lemma}\label{lem:prod}
+Let $L$ be a positive odd integer. Then $P_{mL}(q)$ and $P_L(Q)$ are units, and
+\[
+P_{mL}(q)\equiv P_m(q)\,P_L(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+In $P_m$ the factor $1-q^{2m}$ cancels the only vanishing denominator factor $1-q^m$: the numerator exponents run over $3,7,\dots,2m-3$ and the
+denominator exponents over $5,9,\dots,2m-1$, and $m$ lies in the second progression because $m\equiv1\pmod4$. So $P_m(z)$ is finite and nonzero.
+
+Pass from $P_{mL}$ to $P_{m(L+2)}$. The new numerator and denominator exponents are $A_i=2mL+1+4i$ and $B_i=2mL+3+4i$ for $0\le i<m$. Each list meets
+every residue class modulo $m$ once; its multiples of $m$ are $m(2L+1)$ and $m(2L+3)$, and these two factors, together with the change in the monomial
+and the $q^2$-integer, give exactly $P_{L+2}(Q)/P_L(Q)$. For each nonzero residue $s$ let $a_s$, $b_s$ be its representatives in the two lists and
+$\delta_s=a_s-b_s$. The remaining product $\prod_{s\ne0}(1-q^{a_s})/(1-q^{b_s})$ equals $1$ at $z$, and its logarithmic derivative times $q$ is
+$-\sum_{s\ne0}\delta_s\,z^s/(1-z^s)$ there. From $A_i+B_{m-1-i}=4m(L+1)$ we get $\delta_{-s}=\delta_s$, and $\sum_{s\ne0}\delta_s=0$ because both the full lists
+and the removed multiples differ in sum by $-2m$. Pairing $s$ with $-s$ and using $\frac{z^s}{1-z^s}+\frac{z^{-s}}{1-z^{-s}}=-1$ shows that the sum is zero. So
+the remaining product is $\equiv1$, and induction from $L=1$ gives the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+For each $b\ge0$ there is a function $C_b(q)$, regular at $z$, such that for $a=1$ and for $a=Q^{2L}$ with $L$ positive and odd,
+\[
+\sum_{s=0}^{h}F_{bm+s}(q,a)\equiv F_b(Q,a)\,C_b(q).
+\]
+Moreover the terms $F_{bm+s}(q,a)$ with $h<s<m$ vanish at $z$ to order at least three.
+\end{lemma}
+
+\begin{proof}
+In each of the three ratios of $F_{bm+s}$, mark the factors whose exponent of $q$ (before inserting $a^{\pm1}$) is divisible by $m$. For $0\le s\le h$ the
+marked numerator exponents are $m(4i+2)$ and the marked denominator exponents $m(4i+4)$, $0\le i<b$, so the marked factors form exactly the product part
+of $F_b(Q,a)$. For $h<s<m$ each ratio has one more marked numerator factor, which gives the vanishing of order three.
+
+For $s\le h$ write $F_{bm+s}(q,a)=F_b(Q,a)\,U_{b,s}(q,a)$, where $U_{b,s}$ is the product of the unmarked factors times
+$q^s\frac{1+q^{4bm+4s+1}}{1+q}\cdot\frac{1+Q}{1+Q^{4b+1}}$. Each unmarked factor $1-a^{\pm1}q^e$ has $m\nmid e$ and so is analytic and nonzero near $(z,1)$; the
+factors $1+q^e$ are nonzero since $m$ is odd. So $U_{b,s}$ is analytic in $(q,a)$ near $(z,1)$. It is invariant under $a\mapsto a^{-1}$, so
+$\partial_aU_{b,s}(q,1)=0$ and $U_{b,s}(q,a)-U_{b,s}(q,1)=(a-1)^2V(q,a)$ with $V$ analytic. For $a=Q^{2L}$ this is $O((q-z)^2)$. Take $C_b=\sum_{s\le h}U_{b,s}(\cdot,1)$.
+If a marked numerator vanishes identically after substitution, the same factor occurs in $F_b(Q,a)$ and both sides vanish.
+\end{proof}
+
+\begin{lemma}\label{lem:mult}
+$C_b(q)\equiv P_m(q)$ for every $b\ge0$. Consequently, for every positive odd $L$ and $d\in\{1,2\}$, $S_{mL,d}(q)\equiv P_m(q)\,S_{L,d}(Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $t\ge0$, $L=2t+1$ and $a=Q^{2L}$. Since $h_{mL}=mt+h$, \cref{lem:dixon,lem:block} give
+\[
+\sum_{b=0}^tF_b(Q,a)\,C_b(q)\equiv P_{mL}(q),
+\]
+and by
+\cref{lem:prod,lem:dixon} the right side is $\equiv P_m(q)\sum_{b=0}^tF_b(Q,a)$. Hence
+\[
+\sum_{b=0}^tF_b(Q,Q^{2L})\bigl(C_b(q)-P_m(q)\bigr)\equiv0 .
+\]
+The coefficient $F_t(Q,Q^{2L})$ is a unit: at $Q=1$ it equals $\prod_{i<t}\prod_{\epsilon}\frac{4i+2+2\epsilon L}{4i+4+2\epsilon L}\ne0$. By induction on $t$, and since $C_b$ does not depend
+on $L$, $C_t\equiv P_m$.
+
+For the second claim apply \cref{lem:block} with $a=1$. For $d=2$ the sum $S_{mL,2}$ ends at $b=(L-1)/2$, $s=h$; for $d=1$ it ends at $b=L-1$, $s=m-1$. Drop the
+terms with $h<s<m$ and use $C_b\equiv P_m$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Fix $1\le j\le r$, put $m=n^j\equiv1\pmod4$ and $L=n^{r-j}$, and let $z$ be a primitive $m$-th root of unity. By \cref{lem:prod,lem:mult},
+\[
+\frac{S_{n^r,d}(q)}{P_{n^r}(q)}\equiv\frac{S_{L,d}(q^m)}{P_L(q^m)} .
+\]
+If $j>1$, apply the same two lemmas in the variable $x=q^n$ at the point $z^n$, which has order $n^{j-1}\equiv1\pmod4$, with the same $L$:
+\[
+\frac{S_{n^{r-1},d}(q^n)}{P_{n^{r-1}}(q^n)}\equiv\frac{S_{L,d}(q^m)}{P_L(q^m)} ;
+\]
+second-order vanishing in $x-z^n$ implies second-order vanishing in $q-z$. If $j=1$ this display is an identity. Multiplying by the unit $P_{n^r}(q)$ gives the
+congruence of \cref{thm:main} to second order at every primitive $n^j$-th root of unity. All expressions are regular there after cancellation, so the reduced
+denominator of the difference is coprime to each $\Phi_{n^j}$, and its numerator is divisible by each $\Phi_{n^j}(q)^2$. These are pairwise coprime, which
+proves divisibility by the product.
+\end{proof}
+
+\section{Formal verification and the use of AI}
+
+\Cref{thm:main} is \texttt{P072.main\_theorem} in a Lean~4 file using Mathlib, stated with the definitions \texttt{S}, \texttt{prefactor}, \texttt{modulus} and
+\texttt{congruence}, which follow the printed conjecture literally (rational functions in $\Q(q)$, congruence via reduced numerator and denominator). The
+$q$-Dixon evaluation of \cref{lem:dixon} is proved inside the file rather than cited. The proof depends only on Lean's three standard axioms. The code is at
+\begin{center}
+\url{https://github.com/matthewfongappdev-lgtm/guo-zudilin-conjecture-4-3}
+\end{center}
+
+The result was found by large language models (OpenAI GPT and Anthropic Claude models) working in an automated pipeline that the author designed.
+The models also wrote the Lean code and drafted this note. The author chose the problems and directed the work. No human referee has checked the
+result.
+
+\begin{thebibliography}{9}
+\bibitem{Guo23} V.~J.~W. Guo, \emph{Dwork-type $q$-congruences through the $q$-Lucas theorem}, \href{https://arxiv.org/abs/2310.15207}{arXiv:2310.15207}, 2023; Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. (2025).
+\bibitem{GZ19} V.~J.~W. Guo and W.~Zudilin, \emph{A common $q$-analogue of two supercongruences}, \href{https://arxiv.org/abs/1910.10932}{arXiv:1910.10932}, 2019.
+\bibitem{GZ} V.~J.~W. Guo and W.~Zudilin, \emph{Dwork-type supercongruences through a creative $q$-microscope}, J. Combin. Theory Ser. A \textbf{178} (2021), 105362; \href{https://arxiv.org/abs/2001.02311}{arXiv:2001.02311}.
+\bibitem{Sw} H.~Swisher, \emph{On the supercongruence conjectures of van Hamme}, Res. Math. Sci. \textbf{2} (2015), Art.~18.
+\end{thebibliography}
+\end{document}
